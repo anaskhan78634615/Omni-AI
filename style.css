@@ -36,3 +36,7 @@ body.closed #toggle,body.closed #headerLogo{display:inline-flex;align-items:cent
 .thinking-indicator{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;padding:12px 0;align-self:flex-start}.thinking-spinner{width:16px;height:16px;flex:none;border:2px solid var(--line);border-top-color:currentColor;border-radius:50%;animation:omni-thinking-spin .85s linear infinite}@keyframes omni-thinking-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.thinking-spinner{animation:none}}
 
 .thinking-elapsed{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);margin-inline-start:2px}
+
+#menu button.menu-with-icon{display:flex;align-items:center;gap:12px}
+#menu .menu-icon{display:inline-flex;width:20px;height:20px;flex:0 0 20px;align-items:center;justify-content:center}
+#menu .menu-icon svg{width:20px;height:20px;display:block}
