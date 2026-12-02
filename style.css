@@ -13,3 +13,18 @@
 /* Show header sidebar controls only when sidebar is closed. */
 body:not(.closed) #toggle,body:not(.closed) #headerLogo{display:none}
 body.closed #toggle,body.closed #headerLogo{display:inline-flex;align-items:center}
+
+/* Assistant Markdown: preserve code, format prose, and fit narrow screens. */
+.markdown{white-space:normal;min-width:0;overflow-wrap:anywhere}
+.markdown p,.markdown ul,.markdown ol,.markdown blockquote,.markdown pre,.markdown .md-table{margin:0 0 12px}
+.markdown > :last-child{margin-bottom:0}
+.markdown h1,.markdown h2,.markdown h3,.markdown h4,.markdown h5,.markdown h6{line-height:1.35;margin:20px 0 10px;font-weight:650}
+.markdown h1{font-size:1.65em}.markdown h2{font-size:1.4em}.markdown h3{font-size:1.2em}.markdown h4,.markdown h5,.markdown h6{font-size:1em}
+.markdown ul,.markdown ol{padding-inline-start:26px}.markdown li{margin:4px 0}.markdown li p{margin:4px 0}
+.markdown blockquote{border-inline-start:3px solid var(--muted);padding:4px 12px;color:var(--muted)}
+.markdown hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.markdown code{font:0.9em ui-monospace,Consolas,monospace;background:var(--bubble);padding:2px 5px;border-radius:4px;white-space:pre-wrap}
+.markdown pre{background:var(--side);border:1px solid var(--line);padding:14px;border-radius:10px;overflow-x:auto;white-space:pre;max-width:100%}
+.markdown pre code{background:none;padding:0;white-space:pre;overflow-wrap:normal}
+.markdown a{text-decoration:underline;text-underline-offset:3px;color:#245bb2}body.dark .markdown a{color:#8ab4f8}
+.markdown .md-table{overflow-x:auto;max-width:100%}.markdown table{border-collapse:collapse;width:100%}.markdown th,.markdown td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.markdown th{background:var(--panel)}
