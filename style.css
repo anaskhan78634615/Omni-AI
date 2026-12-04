@@ -54,3 +54,31 @@ footer{width:min(100%,1120px)}
 #plus,#mic{flex:none;width:40px;height:44px;padding:8px;display:grid;place-items:center}
 #send{width:48px;height:48px}
 @media(max-width:650px){.controls{gap:3px}#form{padding:6px 8px}#plus,#mic{width:32px;padding:4px}#send{width:44px;height:44px}#prompt{padding-inline:3px}}
+
+/* Per-conversation options */
+#history{min-height:0;align-content:start;grid-template-columns:minmax(0,1fr)}
+.chat-row{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;border-radius:9px;min-width:0}
+.chat-row:hover,.chat-row.selected{background:var(--bubble)}
+.chat-title{min-width:0;text-align:left}
+.chat-more{padding:4px;font-size:22px;line-height:1.3;text-align:center;color:var(--muted)}
+.chat-options{grid-column:1/-1;justify-self:end;width:145px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin:0 4px 5px;box-shadow:0 4px 12px #0002}
+.chat-options[hidden]{display:none}
+.chat-option{display:flex;align-items:center;gap:9px;width:100%;padding:9px;text-align:left}
+.chat-option svg{width:17px;height:17px;flex:none}
+.chat-option.delete{color:#d94a4a}body.dark .chat-option.delete{color:#ff7777}
+
+/* Keep each chat menu icon and label on one horizontal line. */
+#history .chat-options .chat-option{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;white-space:nowrap;text-align:left;min-height:38px}
+#history .chat-options .chat-option svg{display:block;width:17px;height:17px;flex:0 0 17px}
+#history .chat-option-label{display:block;flex:0 0 auto;line-height:1.3}
+
+/* Fixed icon column and label column for both chat actions. */
+#history .chat-options > button.chat-option {display:grid;grid-template-columns:17px minmax(0,1fr);grid-template-rows:auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;}
+#history .chat-options > button.chat-option > svg {grid-column:1;grid-row:1;margin:0;}
+#history .chat-options > button.chat-option > .chat-option-label {grid-column:2;grid-row:1;margin:0;text-align:left;}
+
+/* Center the plus icon and single-line prompt on the same axis. */
+#form .controls{align-items:center}
+#form #plus{display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+#form #plus svg{display:block;flex:none;width:20px;height:20px}
+#form #prompt{line-height:20px;padding-block:12px;min-height:44px;margin:0;align-self:center}
