@@ -1,37 +1,314 @@
 package com.omni.ai;
+
 import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.*;
 import android.content.Intent;
 import android.net.Uri;
+import android.graphics.Color;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Button;
+import android.util.Log;
 
 public class MainActivity extends Activity {
- private WebView web;
- private ValueCallback<Uri[]> files;
- private static final String HOME = "https://omni-ai-neon.vercel.app/";
- @Override public void onCreate(Bundle state) {
-  super.onCreate(state);
-  web = new WebView(this); setContentView(web);
-  WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
-  s.setAllowFileAccess(false); s.setAllowContentAccess(true); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-  web.setWebViewClient(new WebViewClient() {
-   @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-    Uri u=r.getUrl(); return !("https".equals(u.getScheme()) && "omni-ai-neon.vercel.app".equals(u.getHost()));
-   }
-  });
-  web.setWebChromeClient(new WebChromeClient() {
-   @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
-    if(files!=null) files.onReceiveValue(null); files=cb;
-    try { startActivityForResult(p.createIntent(), 42); } catch(Exception e) { files.onReceiveValue(null); files=null; }
-    return true;
-   }
-   @Override public void onPermissionRequest(PermissionRequest request) { request.deny(); }
-  });
-  if(state==null || web.restoreState(state)==null) web.loadUrl(HOME);
- }
- @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
- @Override protected void onActivityResult(int req,int result,Intent data) {
-  super.onActivityResult(req,result,data); if(req==42 && files!=null) { files.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data)); files=null; }
- }
- @Override public void onBackPressed() { if(web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+
+    private WebView web;
+    private ProgressBar progress;
+    private LinearLayout errorPanel;
+    private TextView errorText;
+    private ValueCallback<Uri[]> files;
+
+    private boolean pageFailed = false;
+
+    private static final String HOME =
+        "https://omni-ai-neon.vercel.app/";
+
+    @Override
+    public void onCreate(Bundle state) {
+        super.onCreate(state);
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.WHITE);
+
+        progress = new ProgressBar(
+            this,
+            null,
+            android.R.attr.progressBarStyleHorizontal
+        );
+
+        progress.setMax(100);
+
+        root.addView(progress,
+            new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                8
+            )
+        );
+
+        web = new WebView(this);
+
+        web.setBackgroundColor(Color.WHITE);
+
+        root.addView(web,
+            new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+                1
+            )
+        );
+
+        errorPanel = new LinearLayout(this);
+        errorPanel.setOrientation(LinearLayout.VERTICAL);
+        errorPanel.setPadding(32, 32, 32, 32);
+        errorPanel.setVisibility(View.GONE);
+
+        errorText = new TextView(this);
+        errorText.setTextColor(Color.BLACK);
+        errorText.setTextSize(16);
+
+        Button retry = new Button(this);
+        retry.setText("Retry");
+
+        retry.setOnClickListener(v -> loadHome());
+
+        errorPanel.addView(errorText);
+        errorPanel.addView(retry);
+
+        root.addView(errorPanel);
+
+        setContentView(root);
+
+        // WebView settings
+        WebSettings s = web.getSettings();
+
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(true);
+
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+        s.setMixedContentMode(
+            WebSettings.MIXED_CONTENT_NEVER_ALLOW
+        );
+
+        s.setSupportZoom(false);
+
+        CookieManager.getInstance().setAcceptCookie(true);
+
+        web.setWebViewClient(new WebViewClient() {
+
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                WebView v,
+                WebResourceRequest r
+            ) {
+                Uri u = r.getUrl();
+
+                return !(
+                    "https".equals(u.getScheme()) &&
+                    "omni-ai-neon.vercel.app".equals(u.getHost())
+                );
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                WebView v,
+                String url
+            ) {
+                Uri u = Uri.parse(url);
+
+                return !(
+                    "https".equals(u.getScheme()) &&
+                    "omni-ai-neon.vercel.app".equals(u.getHost())
+                );
+            }
+
+            @Override
+            public void onPageStarted(
+                WebView view,
+                String url,
+                android.graphics.Bitmap favicon
+            ) {
+                pageFailed = false;
+                progress.setVisibility(View.VISIBLE);
+                errorPanel.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onPageFinished(
+                WebView view,
+                String url
+            ) {
+                progress.setVisibility(View.GONE);
+
+                if (!pageFailed) {
+                    web.setVisibility(View.VISIBLE);
+                }
+            }
+
+            @Override
+            public void onReceivedError(
+                WebView view,
+                WebResourceRequest request,
+                WebResourceError error
+            ) {
+                if (request.isForMainFrame()) {
+                    showError(
+                        "Unable to load Omni AI.\n\n" +
+                        error.getDescription()
+                    );
+                }
+            }
+
+            @Override
+            public void onReceivedHttpError(
+                WebView view,
+                WebResourceRequest request,
+                WebResourceResponse response
+            ) {
+                if (request.isForMainFrame()) {
+                    showError(
+                        "Server error: " +
+                        response.getStatusCode()
+                    );
+                }
+            }
+        });
+
+        web.setWebChromeClient(new WebChromeClient() {
+
+            @Override
+            public void onProgressChanged(
+                WebView view,
+                int newProgress
+            ) {
+                progress.setProgress(newProgress);
+
+                if (newProgress == 100) {
+                    progress.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public boolean onConsoleMessage(
+                ConsoleMessage message
+            ) {
+                Log.d(
+                    "OmniAI-WebView",
+                    message.message() +
+                    " | Line: " + message.lineNumber()
+                );
+
+                return true;
+            }
+
+            @Override
+            public boolean onShowFileChooser(
+                WebView v,
+                ValueCallback<Uri[]> cb,
+                FileChooserParams p
+            ) {
+                if (files != null) {
+                    files.onReceiveValue(null);
+                }
+
+                files = cb;
+
+                try {
+                    startActivityForResult(
+                        p.createIntent(),
+                        42
+                    );
+                } catch (Exception e) {
+                    files.onReceiveValue(null);
+                    files = null;
+                }
+
+                return true;
+            }
+
+            @Override
+            public void onPermissionRequest(
+                PermissionRequest request
+            ) {
+                request.deny();
+            }
+        });
+
+        // Load website directly
+        loadHome();
+    }
+
+    private void loadHome() {
+        pageFailed = false;
+        errorPanel.setVisibility(View.GONE);
+        web.setVisibility(View.VISIBLE);
+        progress.setVisibility(View.VISIBLE);
+
+        web.loadUrl(HOME);
+    }
+
+    private void showError(String message) {
+        pageFailed = true;
+
+        progress.setVisibility(View.GONE);
+        web.setVisibility(View.GONE);
+
+        errorText.setText(message);
+        errorPanel.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected void onActivityResult(
+        int req,
+        int result,
+        Intent data
+    ) {
+        super.onActivityResult(req, result, data);
+
+        if (req == 42 && files != null) {
+
+            files.onReceiveValue(
+                WebChromeClient.FileChooserParams
+                    .parseResult(result, data)
+            );
+
+            files = null;
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web.canGoBack()) {
+            web.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (files != null) {
+            files.onReceiveValue(null);
+            files = null;
+        }
+
+        if (web != null) {
+            web.stopLoading();
+            web.destroy();
+        }
+
+        super.onDestroy();
+    }
 }
