@@ -23,6 +23,8 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> files;
 
     private boolean pageFailed = false;
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable timeout = () -> { if (!pageFailed) showError("Page loading timed out. Check your connection and retry."); };
 
     private static final String HOME =
         "https://omni-ai-neon.vercel.app/";
@@ -141,6 +143,8 @@ public class MainActivity extends Activity {
                 android.graphics.Bitmap favicon
             ) {
                 pageFailed = false;
+                handler.removeCallbacks(timeout);
+                handler.postDelayed(timeout, 30000);
                 progress.setVisibility(View.VISIBLE);
                 errorPanel.setVisibility(View.GONE);
             }
@@ -150,10 +154,14 @@ public class MainActivity extends Activity {
                 WebView view,
                 String url
             ) {
+                handler.removeCallbacks(timeout);
                 progress.setVisibility(View.GONE);
 
                 if (!pageFailed) {
                     web.setVisibility(View.VISIBLE);
+                    view.evaluateJavascript("(function(){return !!document.querySelector('main') && !!document.querySelector('#form');})()", result -> {
+                        if (!pageFailed && !"true".equals(result)) showError("Omni AI interface was not found in the loaded page. Check the deployment or access permissions.");
+                    });
                 }
             }
 
@@ -206,7 +214,7 @@ public class MainActivity extends Activity {
             ) {
                 Log.d(
                     "OmniAI-WebView",
-                    message.message() +
+                    message.messageLevel().name() +
                     " | Line: " + message.lineNumber()
                 );
 
@@ -256,11 +264,13 @@ public class MainActivity extends Activity {
         web.setVisibility(View.VISIBLE);
         progress.setVisibility(View.VISIBLE);
 
+        web.stopLoading();
         web.loadUrl(HOME);
     }
 
     private void showError(String message) {
         pageFailed = true;
+        handler.removeCallbacks(timeout);
 
         progress.setVisibility(View.GONE);
         web.setVisibility(View.GONE);
@@ -299,6 +309,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        handler.removeCallbacks(timeout);
         if (files != null) {
             files.onReceiveValue(null);
             files = null;

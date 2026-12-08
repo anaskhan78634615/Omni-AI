@@ -57,6 +57,11 @@ jobs:
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Omni-AI.apk
 
+      - name: Verify APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose Omni-AI.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging Omni-AI.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
