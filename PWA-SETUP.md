@@ -1,2 +1,2 @@
-# Omni AI browser installation
-Deploy the project root to Vercel over HTTPS as before. Open https://omni-ai-neon.vercel.app/ in Android Chrome, use Chrome menu > Add to Home screen / Install app. Browser controls the actual prompt. No APK build is needed. This follows GST Billing's manifest-based approach; no service worker or offline caching is added. Internet is required. Existing Android source and workflow are retained but optional. Verify manifest and icons return HTTP 200 after deployment. Keep existing deployment access protection and server-side secrets.
+# PWA installation
+Deploy the repository root to Vercel. Check /manifest.json, /sw.js and both /icons/ files return HTTP 200. Open the deployed site in Chrome and use Install app. No in-app install button. Service worker is network-only; offline use is not supported. Check DevTools Application > Manifest and Service Workers if installation fails.
