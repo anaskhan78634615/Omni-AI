@@ -83,3 +83,22 @@ footer{width:min(100%,1120px)}
 #form #plus svg{display:block;flex:none;width:20px;height:20px}
 #form #prompt{line-height:20px;padding-block:12px;min-height:44px;margin:0;align-self:center}
 #workspace{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;align-items:center}#workspace button,#workspace select,#account{font:inherit;border:1px solid #8886;border-radius:8px;padding:6px;background:transparent;color:inherit}#workspace select option{color:#111;background:#fff}#multiModels:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;width:100%}#multiModels select{max-width:100%;flex:1;min-width:120px}dialog{border:1px solid #888;border-radius:12px;max-width:90vw}dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px}
+
+/* Dedicated authentication screen; app stays hidden until server verification. */
+body.auth-locked > aside,body.auth-locked > main{display:none!important}
+#loginPage[hidden]{display:none!important}
+#loginPage{width:100%;min-height:100%;overflow:auto;display:flex;padding:24px;align-items:safe center;justify-content:center;background:var(--bg)}
+.login-card{width:100%;max-width:420px;padding:36px 30px;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 50px #0002}
+.login-logo{display:block;margin:0 auto 18px;border-radius:20px;object-fit:contain}
+.login-card h1{text-align:center;font-size:30px;letter-spacing:-.7px;margin:0;font-weight:700}
+.login-subtitle,.login-note{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 26px}
+.login-card h2{text-align:center;font-size:19px;margin:0 0 24px;font-weight:600}
+#loginForm{display:grid;gap:10px;margin:0}
+#loginForm label{font-size:14px;font-weight:500;margin-top:6px}
+#loginForm input{width:100%;min-width:0;height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;outline:none}
+#loginForm input:focus{border-color:#4c8df5;box-shadow:0 0 0 2px #4c8df533}
+.password-wrap{position:relative}.password-wrap input{padding-right:52px!important}
+#passwordToggle{position:absolute;right:3px;top:3px;width:42px;height:42px;display:grid;place-items:center;color:var(--muted);padding:0}
+#loginSubmit{margin-top:16px;background:#2563c7;color:white;font-weight:600;min-height:48px;border-radius:9px}
+#loginSubmit:hover{background:#3476df}#loginStatus{font-size:13px;color:var(--muted);margin:0;text-align:center;overflow-wrap:anywhere}#loginStatus:empty{display:none}.login-note{margin:20px 0 0}
+@media(max-width:400px){#loginPage{padding:18px}.login-card{padding:28px 22px}}
