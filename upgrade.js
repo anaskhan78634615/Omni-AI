@@ -1,6 +1,5 @@
 const account=$('account');
-account.textContent='Sign out';
-account.onclick=()=>{if(busy||syncing)return;sessionStorage.removeItem('omniToken');location.reload()};
+account.onclick=()=>{if(busy||syncing){$('status').textContent='Finish or stop the current task before signing out';alert('Finish or stop the current task before signing out.');return;}sessionStorage.removeItem('omniToken');location.reload()};
 const loginForm=$('loginForm'), loginStatus=$('loginStatus'), loginSubmit=$('loginSubmit');
 $('passwordToggle').onclick=()=>{const p=$('loginPassword'),show=p.type==='password';p.type=show?'text':'password';$('passwordToggle').setAttribute('aria-label',show?'Hide password':'Show password');$('passwordToggle').setAttribute('aria-pressed',String(show));$('eyeSlash').style.display=show?'':'none'};
 async function unlock(){document.body.classList.remove('auth-locked');$('loginPage').hidden=true;load();await sync();}
