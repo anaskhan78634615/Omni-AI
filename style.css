@@ -82,3 +82,4 @@ footer{width:min(100%,1120px)}
 #form #plus{display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
 #form #plus svg{display:block;flex:none;width:20px;height:20px}
 #form #prompt{line-height:20px;padding-block:12px;min-height:44px;margin:0;align-self:center}
+#workspace{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;align-items:center}#workspace button,#workspace select,#account{font:inherit;border:1px solid #8886;border-radius:8px;padding:6px;background:transparent;color:inherit}#workspace select option{color:#111;background:#fff}#multiModels:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;width:100%}#multiModels select{max-width:100%;flex:1;min-width:120px}dialog{border:1px solid #888;border-radius:12px;max-width:90vw}dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px}

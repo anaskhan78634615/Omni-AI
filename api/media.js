@@ -4,7 +4,7 @@ const sign = (s,key) => crypto.createHmac('sha256',key).update(s).digest('hex');
 module.exports = async (req,res) => {
   if(req.method !== 'POST') return res.status(405).json({error:'POST required'});
   const user=await require("../lib/auth")(req,res);if(!user)return;
-  const key=process.env.FAL_KEY;
+  if(process.env.OMNI_MEDIA_REVIEWED!=='true')return res.status(503).json({error:'Media disabled pending safety review'});const key=process.env.FAL_KEY;
   if(!key) return res.status(503).json({error:'Configure FAL_KEY on the server'});
   const {kind,prompt,job}=req.body||{};
   if(!Object.hasOwn(routes,kind)) return res.status(400).json({error:'Unknown media type'});
