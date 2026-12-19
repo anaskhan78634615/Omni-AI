@@ -1,0 +1,120 @@
+*{box-sizing:border-box}body{--bg:#fafafa;--side:#efefef;--panel:#fff;--fg:#222;--muted:#777;--line:#ddd;--bubble:#e9e9e9;margin:0;display:flex;height:100vh;height:100dvh;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}body.dark{--bg:#171717;--side:#101010;--panel:#242424;--fg:#eee;--muted:#aaa;--line:#383838;--bubble:#303030;color-scheme:dark}button,select,textarea{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;padding:10px;border-radius:9px}button:hover{background:var(--bubble)}button:disabled{opacity:.4;cursor:wait}aside{width:245px;flex-shrink:0;background:var(--side);padding:18px;display:flex;flex-direction:column;gap:8px}aside h2{font-size:21px;margin:0 0 16px}aside button{text-align:left}aside small{color:var(--muted);margin-top:22px}nav{overflow:auto;display:grid;gap:4px}nav button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bottom{margin-top:auto;display:grid}main{min-width:0;flex:1;display:flex;flex-direction:column}header{display:flex;align-items:center;gap:12px;padding:12px 20px}#status{margin-left:auto;font-size:12px;color:var(--muted);max-width:45%;overflow-wrap:anywhere}#messages{flex:1;overflow:auto;display:flex;flex-direction:column;padding:24px max(20px,calc((100% - 820px)/2));gap:18px}.welcome{margin:auto;text-align:center}.welcome h1{font-size:clamp(24px,4vw,34px);font-weight:500;letter-spacing:-1px}.welcome p{color:var(--muted)}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.bubble.user{background:var(--bubble);border-radius:22px;padding:12px 18px;align-self:flex-end;max-width:85%}.meta,.actions{font-size:12px;color:var(--muted)}footer{width:min(100%,900px);margin:auto auto 0;padding:12px 16px;position:relative}form{background:var(--panel);border:1px solid var(--line);border-radius:36px;padding:8px 10px}.controls{display:flex;align-items:center;gap:8px}textarea{flex:1;min-width:0;resize:none;border:0;outline:0;background:transparent;padding:12px 4px;max-height:150px}select{max-width:145px;background:var(--panel);border:0;color:var(--muted)}#plus{font-size:25px;padding:4px 8px}#mic{display:grid;place-items:center}#send{background:#294d80;color:white;border-radius:50%;width:44px;height:44px;font-size:25px;padding:0;flex-shrink:0}footer p{text-align:center;color:var(--muted);font-size:11px}#menu{position:absolute;bottom:100%;left:16px;max-height:300px;overflow:auto;width:min(320px,90%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;z-index:5}#menu button{display:block;width:100%;text-align:left}.closed aside{display:none}@media(max-width:650px){aside{position:fixed;inset:0 auto 0 0;z-index:10;box-shadow:0 0 0 100vmax #0006}select{max-width:75px}.controls{gap:2px}footer{padding:8px}#messages{padding:16px}header{padding:8px}}
+
+#send{background:#2d65c4;display:flex;align-items:center;justify-content:center;font-size:20px}#send svg{width:20px;height:20px}#send:hover{background:#3675d8}.generated{display:block;max-width:100%;max-height:480px;border-radius:12px;margin:12px 0}.bubble a{color:inherit}
+
+
+#search {width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--fg)}
+
+/* Clickable Omni AI logos for sidebar visibility. */
+#sidebarLogo{font:inherit;font-weight:700;padding:0;text-align:left;background:transparent}
+#headerLogo{font-weight:700;padding:6px 8px;white-space:nowrap}
+#sidebarLogo:focus-visible,#headerLogo:focus-visible{outline:2px solid #2d65c4;outline-offset:4px}
+
+/* Show header sidebar controls only when sidebar is closed. */
+body:not(.closed) #toggle,body:not(.closed) #headerLogo{display:none}
+body.closed #toggle,body.closed #headerLogo{display:inline-flex;align-items:center}
+
+/* Assistant Markdown: preserve code, format prose, and fit narrow screens. */
+.markdown{white-space:normal;min-width:0;overflow-wrap:anywhere}
+.markdown p,.markdown ul,.markdown ol,.markdown blockquote,.markdown pre,.markdown .md-table{margin:0 0 12px}
+.markdown > :last-child{margin-bottom:0}
+.markdown h1,.markdown h2,.markdown h3,.markdown h4,.markdown h5,.markdown h6{line-height:1.35;margin:20px 0 10px;font-weight:650}
+.markdown h1{font-size:1.65em}.markdown h2{font-size:1.4em}.markdown h3{font-size:1.2em}.markdown h4,.markdown h5,.markdown h6{font-size:1em}
+.markdown ul,.markdown ol{padding-inline-start:26px}.markdown li{margin:4px 0}.markdown li p{margin:4px 0}
+.markdown blockquote{border-inline-start:3px solid var(--muted);padding:4px 12px;color:var(--muted)}
+.markdown hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.markdown code{font:0.9em ui-monospace,Consolas,monospace;background:var(--bubble);padding:2px 5px;border-radius:4px;white-space:pre-wrap}
+.markdown pre{background:var(--side);border:1px solid var(--line);padding:14px;border-radius:10px;overflow-x:auto;white-space:pre;max-width:100%}
+.markdown pre code{background:none;padding:0;white-space:pre;overflow-wrap:normal}
+.markdown a{text-decoration:underline;text-underline-offset:3px;color:#245bb2}body.dark .markdown a{color:#8ab4f8}
+.markdown .md-table{overflow-x:auto;max-width:100%}.markdown table{border-collapse:collapse;width:100%}.markdown th,.markdown td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.markdown th{background:var(--panel)}
+
+/* Icon-only message actions with hover and keyboard tooltips. */
+.actions .action-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:7px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}.actions .action-icon svg{width:18px;height:18px;flex:none}.actions .action-icon:hover,.actions .action-icon:focus-visible{background:var(--panel);color:var(--fg)}.actions .action-icon:focus-visible{outline:2px solid currentColor;outline-offset:2px}.actions .action-icon::after{content:attr(data-tooltip);position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);background:var(--fg);color:var(--panel);padding:5px 8px;border-radius:5px;font-size:12px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;z-index:20}.actions .action-icon:hover::after,.actions .action-icon:focus-visible::after{opacity:1;visibility:visible}
+
+/* Text response waiting indicator */
+.thinking-indicator{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;padding:12px 0;align-self:flex-start}.thinking-spinner{width:16px;height:16px;flex:none;border:2px solid var(--line);border-top-color:currentColor;border-radius:50%;animation:omni-thinking-spin .85s linear infinite}@keyframes omni-thinking-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.thinking-spinner{animation:none}}
+
+.thinking-elapsed{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);margin-inline-start:2px}
+
+#menu button.menu-with-icon{display:flex;align-items:center;gap:12px}
+#menu .menu-icon{display:inline-flex;width:20px;height:20px;flex:0 0 20px;align-items:center;justify-content:center}
+#menu .menu-icon svg{width:20px;height:20px;display:block}
+
+/* Compact model picker; long model names remain capped. */
+#model{flex:0 0 auto;min-width:0;padding:4px 2px;max-width:145px} @media(max-width:650px){#model{max-width:75px}}
+
+/* Compact single-row composer, matching reference. */
+footer{width:min(100%,1120px)}
+#form{border-radius:40px;padding:8px 12px}
+.controls{gap:10px;align-items:center}
+#prompt{padding:12px 8px;flex:1 1 0;min-width:0}
+#model{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23888888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center;background-size:12px;padding:4px 16px 4px 0;width:56px;flex:none;text-overflow:ellipsis;cursor:pointer}
+#model option{background:var(--panel);color:var(--fg)}
+#plus,#mic{flex:none;width:40px;height:44px;padding:8px;display:grid;place-items:center}
+#send{width:48px;height:48px}
+@media(max-width:650px){.controls{gap:3px}#form{padding:6px 8px}#plus,#mic{width:32px;padding:4px}#send{width:44px;height:44px}#prompt{padding-inline:3px}}
+
+/* Per-conversation options */
+#history{min-height:0;align-content:start;grid-template-columns:minmax(0,1fr)}
+.chat-row{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;border-radius:9px;min-width:0}
+.chat-row:hover,.chat-row.selected{background:var(--bubble)}
+.chat-title{min-width:0;text-align:left}
+.chat-more{padding:4px;font-size:22px;line-height:1.3;text-align:center;color:var(--muted)}
+.chat-options{grid-column:1/-1;justify-self:end;width:145px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin:0 4px 5px;box-shadow:0 4px 12px #0002}
+.chat-options[hidden]{display:none}
+.chat-option{display:flex;align-items:center;gap:9px;width:100%;padding:9px;text-align:left}
+.chat-option svg{width:17px;height:17px;flex:none}
+.chat-option.delete{color:#d94a4a}body.dark .chat-option.delete{color:#ff7777}
+
+/* Keep each chat menu icon and label on one horizontal line. */
+#history .chat-options .chat-option{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;white-space:nowrap;text-align:left;min-height:38px}
+#history .chat-options .chat-option svg{display:block;width:17px;height:17px;flex:0 0 17px}
+#history .chat-option-label{display:block;flex:0 0 auto;line-height:1.3}
+
+/* Fixed icon column and label column for both chat actions. */
+#history .chat-options > button.chat-option {display:grid;grid-template-columns:17px minmax(0,1fr);grid-template-rows:auto;align-items:center;justify-items:start;column-gap:10px;row-gap:0;}
+#history .chat-options > button.chat-option > svg {grid-column:1;grid-row:1;margin:0;}
+#history .chat-options > button.chat-option > .chat-option-label {grid-column:2;grid-row:1;margin:0;text-align:left;}
+
+/* Center the plus icon and single-line prompt on the same axis. */
+#form .controls{align-items:center}
+#form #plus{display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+#form #plus svg{display:block;flex:none;width:20px;height:20px}
+#form #prompt{line-height:20px;padding-block:12px;min-height:44px;margin:0;align-self:center}
+#workspace{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;align-items:center}#workspace button,#workspace select{font:inherit;border:1px solid #8886;border-radius:8px;padding:6px;background:transparent;color:inherit}#workspace select option{color:#111;background:#fff}#multiModels:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;width:100%}#multiModels select{max-width:100%;flex:1;min-width:120px}dialog{border:1px solid #888;border-radius:12px;max-width:90vw}dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px}
+
+/* Dedicated authentication screen; app stays hidden until server verification. */
+body.auth-locked > aside,body.auth-locked > main{display:none!important}
+#loginPage[hidden]{display:none!important}
+#loginPage{width:100%;min-height:100%;overflow:auto;display:flex;padding:24px;align-items:safe center;justify-content:center;background:var(--bg)}
+.login-card{width:100%;max-width:420px;padding:36px 30px;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 50px #0002}
+.login-logo{display:block;margin:0 auto 18px;border-radius:20px;object-fit:contain}
+.login-card h1{text-align:center;font-size:30px;letter-spacing:-.7px;margin:0;font-weight:700}
+.login-subtitle,.login-note{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 26px}
+.login-card h2{text-align:center;font-size:19px;margin:0 0 24px;font-weight:600}
+#loginForm{display:grid;gap:10px;margin:0}
+#loginForm label{font-size:14px;font-weight:500;margin-top:6px}
+#loginForm input{width:100%;min-width:0;height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;outline:none}
+#loginForm input:focus{border-color:#4c8df5;box-shadow:0 0 0 2px #4c8df533}
+.password-wrap{position:relative}.password-wrap input{padding-right:52px!important}
+#passwordToggle{position:absolute;right:3px;top:3px;width:42px;height:42px;display:grid;place-items:center;color:var(--muted);padding:0}
+#loginSubmit{margin-top:16px;background:#2563c7;color:white;font-weight:600;min-height:48px;border-radius:9px}
+#loginSubmit:hover{background:#3476df}#loginStatus{font-size:13px;color:var(--muted);margin:0;text-align:center;overflow-wrap:anywhere}#loginStatus:empty{display:none}.login-note{margin:20px 0 0}
+@media(max-width:400px){#loginPage{padding:18px}.login-card{padding:28px 22px}}
+
+/* Sidebar account action */
+.bottom{flex-shrink:0}#account{display:flex;align-items:center;gap:10px;width:100%;text-align:left}#account svg{flex-shrink:0}#account:focus-visible{outline:2px solid #2d65c4;outline-offset:2px}
+
+/* V5.0.3: Gemini-inspired dark palette; light mode is untouched. */
+body.dark{--bg:#111214;--side:#15171c;--panel:#202124;--fg:#e8eaf0;--muted:#b1b7c3;--line:#393e49;--bubble:#292e39;--omni-glow:radial-gradient(ellipse 66% 64% at 50% 54%,#203b85 0%,#172a59 27%,#101a30 53%,#111214 86%)}
+body.dark main,body.dark #loginPage{background:var(--omni-glow);background-color:var(--bg)}
+body.dark .login-card{background:#1b1f29;box-shadow:0 20px 70px #0005}
+body.dark #loginForm{background:transparent;border:0;padding:0;border-radius:0}
+body.dark #loginForm input{background:#131722}
+body.dark #workspace select option{background:var(--panel);color:var(--fg)}
+body.dark #form{background:#202124;border-color:#ffffff12;box-shadow:0 8px 30px #0002}
+body.dark #prompt::placeholder{color:var(--muted)}
+body.dark #send,body.dark #loginSubmit{background:#315eb7}
+body.dark #send:hover,body.dark #loginSubmit:hover{background:#4071ce}
+@media(max-width:650px){body.dark{--omni-glow:radial-gradient(ellipse 100% 48% at 50% 48%,#203b85 0%,#172a59 30%,#101a30 62%,#111214 100%)}}
