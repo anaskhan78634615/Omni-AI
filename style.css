@@ -105,3 +105,16 @@ body.auth-locked > aside,body.auth-locked > main{display:none!important}
 
 /* Sidebar account action */
 .bottom{flex-shrink:0}#account{display:flex;align-items:center;gap:10px;width:100%;text-align:left}#account svg{flex-shrink:0}#account:focus-visible{outline:2px solid #2d65c4;outline-offset:2px}
+
+/* V5.0.3: Gemini-inspired dark palette; light mode is untouched. */
+body.dark{--bg:#111214;--side:#15171c;--panel:#202124;--fg:#e8eaf0;--muted:#b1b7c3;--line:#393e49;--bubble:#292e39;--omni-glow:radial-gradient(ellipse 66% 64% at 50% 54%,#203b85 0%,#172a59 27%,#101a30 53%,#111214 86%)}
+body.dark main,body.dark #loginPage{background:var(--omni-glow);background-color:var(--bg)}
+body.dark .login-card{background:#1b1f29;box-shadow:0 20px 70px #0005}
+body.dark #loginForm{background:transparent;border:0;padding:0;border-radius:0}
+body.dark #loginForm input{background:#131722}
+body.dark #workspace select option{background:var(--panel);color:var(--fg)}
+body.dark #form{background:#202124;border-color:#ffffff12;box-shadow:0 8px 30px #0002}
+body.dark #prompt::placeholder{color:var(--muted)}
+body.dark #send,body.dark #loginSubmit{background:#315eb7}
+body.dark #send:hover,body.dark #loginSubmit:hover{background:#4071ce}
+@media(max-width:650px){body.dark{--omni-glow:radial-gradient(ellipse 100% 48% at 50% 48%,#203b85 0%,#172a59 30%,#101a30 62%,#111214 100%)}}
