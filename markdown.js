@@ -51,5 +51,5 @@ function renderMarkdown(target, source) {
       }
     }
   }
-  try { walk(target,window.marked.lexer(text,{gfm:true,breaks:true})); } catch { target.textContent=text; }
+  try { walk(target,window.marked.lexer(text,{...window.marked.defaults,gfm:true,breaks:true})); } catch { target.textContent=text; }
 }
