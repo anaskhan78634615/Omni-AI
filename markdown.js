@@ -1,3 +1,29 @@
+/* Recognize TeX before Markdown consumes backslash delimiters. */
+function mathToken(src) {
+  const pairs = [['\\[','\\]',true],['$$','$$',true],['\\(','\\)',false],['$','$',false]];
+  for (const [open,close,display] of pairs) {
+    if (!src.startsWith(open)) continue;
+    if (open === '$' && /^\$\s/.test(src)) continue;
+    let end = open.length;
+    while ((end=src.indexOf(close,end)) !== -1) {
+      let escapes=0; for(let j=end-1;j>=0 && src[j]==='\\';j--) escapes++;
+      if(escapes%2===0) break;
+      end+=close.length;
+    }
+    if(end<0) continue;
+    const tex=src.slice(open.length,end);
+    if(!tex.trim() || tex.length>8192 || (!display && tex.includes('\n'))) continue;
+    if(open==='$' && (/\s$/.test(tex) || /\d/.test(src[end+1]||'') || !/[a-zA-Z\\=^_+*/-]/.test(tex))) continue;
+    return {type:'omniMath',raw:src.slice(0,end+close.length),tex,display};
+  }
+}
+if(window.marked?.use) window.marked.use({extensions:[{name:'omniMath',level:'inline',start(src){const i=src.search(/\\[\[(]|\$/);return i<0?undefined:i;},tokenizer:mathToken}]});
+function renderMath(parent,t) {
+  const el=document.createElement('span');el.className=t.display?'omni-math display':'omni-math';el.textContent=t.raw;parent.append(el);
+  const mj=window.MathJax;
+  if(!mj?.startup?.promise) return;
+  mj.startup.promise.then(()=>{if(!el.isConnected)return;const node=mj.tex2svg(t.tex,{display:t.display});if(!node.querySelector('[data-mjx-error]'))el.replaceChildren(node);}).catch(()=>{});
+}
 /* Render Markdown using tokens and safe DOM construction; never insert model HTML. */
 function renderMarkdown(target, source) {
   const text = String(source ?? '');
@@ -6,6 +32,7 @@ function renderMarkdown(target, source) {
   function walk(parent, tokens) {
     for (const t of tokens || []) {
       switch (t.type) {
+        case 'omniMath': renderMath(parent,t); break;
         case 'space': case 'def': break;
         case 'heading': walk(append(parent, 'h'+Math.min(6,Math.max(1,t.depth))),t.tokens); break;
         case 'paragraph': walk(append(parent,'p'),t.tokens); break;
